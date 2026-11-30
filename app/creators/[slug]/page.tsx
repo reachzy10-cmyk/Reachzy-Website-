@@ -138,6 +138,18 @@ export default async function CreatorPage({ params }: Props) {
               <h2 id="creator-experience" className="mt-3">Selected brand and product work.</h2>
             </div>
             <div>
+              {creator.brandPartners && (
+                <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                  {creator.brandPartners.map((brand) => (
+                    <a key={brand.name} href={brand.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center gap-3 rounded-xl border border-border bg-card px-4 py-5 hover:border-primary/60" aria-label={`View ${brand.name} campaign`}>
+                      <div className="flex size-16 items-center justify-center rounded-lg bg-white p-2">
+                        <Image src={brand.logo} alt={`${brand.name} logo`} width={64} height={64} className="max-h-12 w-full object-contain" />
+                      </div>
+                      <span className="text-sm font-semibold group-hover:text-primary">{brand.name}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
               <p className="text-muted-foreground">{creator.experience}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 {creator.experienceLinks.map((example) => (
@@ -149,6 +161,33 @@ export default async function CreatorPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {creator.campaignHighlights && (
+          <section aria-labelledby="creator-campaigns" className="border-b border-border">
+            <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Campaign highlights</p>
+              <h2 id="creator-campaigns" className="mt-3">Practical content. Reported results.</h2>
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {creator.campaignHighlights.map((campaign) => (
+                  <a key={campaign.brand} href={campaign.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 hover:border-primary/60">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-sans text-lg font-semibold">{campaign.brand}</h3>
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+                    </div>
+                    <p className="mt-6 font-serif text-2xl leading-snug text-foreground">{campaign.result}</p>
+                    <p className="mt-3 flex-1 text-sm text-muted-foreground">{campaign.context}</p>
+                    <span className="mt-6 text-sm font-semibold text-primary">View campaign ↗</span>
+                  </a>
+                ))}
+              </div>
+              <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+                Results reported by Sagar in his{' '}
+                <a href={creator.campaignSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">media kit</a>.
+                {' '}Individual campaign results vary.
+              </p>
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="creator-rates" className="border-b border-border">
           <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">

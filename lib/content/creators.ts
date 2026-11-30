@@ -11,6 +11,9 @@ export type Creator = {
   topics: string[];
   brandFit: string;
   examples: { title: string; kind: string; href: string; note: string }[];
+  campaignHighlights?: { brand: string; result: string; context: string; href: string }[];
+  campaignSource?: string;
+  brandPartners?: { name: string; logo: string; href: string }[];
   experience: string;
   experienceLinks: { label: string; href: string }[];
   rates: { platform: string; format: string; price: string; detail?: string }[];
@@ -92,7 +95,7 @@ export const creators: Creator[] = [
     slug: 'coding-with-sagar',
     name: 'Coding With Sagar',
     tagline: 'Coding, AI, and career skills taught through practical lessons.',
-    summary: 'Sagar Chouksey creates Hindi-language tutorials and guidance around programming, data science, AI, developer tools, and career preparation. His long lessons and shorter explainers reach people learning to build with technology.',
+    summary: 'Sagar Chouksey creates Hindi-language content around programming, AI, and developer tools. He demonstrates products by building real projects on camera, helping developers, founders, and tech teams see how a tool fits into their workflow.',
     image: '/creators/coding-with-sagar.jpg',
     niche: 'Coding · AI/ML · Developer education',
     primaryAudience: '517K YouTube subscribers',
@@ -110,12 +113,24 @@ export const creators: Creator[] = [
       { title: 'Data analyst roadmap', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=C70y6FSDb8A', note: 'Career-focused educational content.' },
       { title: 'Python interview tip', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/6X2rdUi-KSw', note: 'A concise short-form example.' },
     ],
-    experience: 'Sagar names NVIDIA, Replit, Hostinger, and Dell in his public channel bio. The NVIDIA example explicitly discloses sponsorship; the Replit and Hostinger videos show product promotion. No campaign outcomes are claimed here.',
+    experience: 'Sagar’s media kit features work with NVIDIA, Replit, Hostinger, Wispr Flow, TestSprite, and Mirai. His collaborations put products inside practical builds and real use cases.',
     experienceLinks: [
       { label: 'NVIDIA sponsored video', href: 'https://www.youtube.com/watch?v=S3kXgFUGy4w' },
-      { label: 'Replit example', href: 'https://www.youtube.com/watch?v=aSQgHDntoig' },
+      { label: 'Replit example', href: 'https://www.youtube.com/watch?v=hibAn6qqVdk' },
       { label: 'Hostinger example', href: 'https://www.youtube.com/watch?v=vELHrws1JrY' },
     ],
+    brandPartners: [
+      { name: 'NVIDIA', logo: '/brands/nvidia.png', href: 'https://www.youtube.com/watch?v=S3kXgFUGy4w' },
+      { name: 'Replit', logo: '/brands/replit.png', href: 'https://www.youtube.com/watch?v=hibAn6qqVdk' },
+      { name: 'Hostinger', logo: '/brands/hostinger.png', href: 'https://www.youtube.com/watch?v=vELHrws1JrY' },
+      { name: 'Mirai', logo: '/brands/mirai.png', href: 'https://www.youtube.com/watch?v=DWjEqKLDUXQ' },
+    ],
+    campaignHighlights: [
+      { brand: 'Mirai', result: '2,600+ admission enquiries', context: 'A project-led campaign with 300K+ organic views.', href: 'https://www.youtube.com/watch?v=DWjEqKLDUXQ' },
+      { brand: 'Replit', result: '300K+ organic views', context: 'Reported within 60 days, with no ad spend.', href: 'https://www.youtube.com/watch?v=hibAn6qqVdk' },
+      { brand: 'Hostinger', result: '100K+ organic views', context: 'Reported within 10 days through a VPS product integration.', href: 'https://www.youtube.com/watch?v=vELHrws1JrY' },
+    ],
+    campaignSource: 'https://www.passionfroot.me/coding-with-sagar',
     rates: [
       { platform: 'YouTube', format: 'Dedicated video', price: '₹3,50,000' },
       { platform: 'YouTube', format: 'Integrated video', price: '₹1,75,000' },
