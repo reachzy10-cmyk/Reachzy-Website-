@@ -8,6 +8,7 @@ const footerLinks = [
   { label: 'For Brands', href: '/for-brands' },
   { label: 'For Creators', href: '/for-creators' },
   { label: 'Creators', href: '/#creators' },
+  { label: 'Contact', href: '/#enquiry' },
 ];
 
 export function SiteFooter() {

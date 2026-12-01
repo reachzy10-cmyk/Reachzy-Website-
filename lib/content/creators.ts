@@ -10,7 +10,8 @@ export type Creator = {
   socials: { label: string; audience?: string; href: string }[];
   topics: string[];
   brandFit: string;
-  examples: { title: string; kind: string; href: string; note: string }[];
+  contentAngles: { title: string; description: string }[];
+  examples: { title: string; kind: string; href: string; note: string; thumbnail: string }[];
   campaignHighlights?: { brand: string; result: string; context: string; href: string }[];
   campaignSource?: string;
   brandPartners?: { name: string; logo: string; href: string }[];
@@ -38,10 +39,15 @@ export const creators: Creator[] = [
     ],
     topics: ['Figma and UI design', 'Web design workflows', 'Creative AI tools', 'Design careers'],
     brandFit: 'A strong fit for design software, plugins, no-code products, creative AI, and tools that help designers work or learn.',
+    contentAngles: [
+      { title: 'Show a design workflow', description: 'Explore how a plugin or design tool could help turn an idea into a working interface, using a practical tutorial.' },
+      { title: 'Make a feature tangible', description: 'Consider a short demonstration of one useful capability, such as animation, prototyping, or a creative AI workflow.' },
+      { title: 'Reach beyond the video', description: 'Discuss a LinkedIn post or article when the product needs a written explanation alongside visual content.' },
+    ],
     examples: [
-      { title: 'LottieFiles and Figma workflow', kind: 'YouTube tutorial', href: 'https://www.youtube.com/watch?v=9ylE4aabEU4', note: 'A product shown in a practical design workflow.' },
-      { title: 'Useful UX/UI tools', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=TUPmX7t-lME', note: 'An example of how he introduces tools to designers.' },
-      { title: 'Webflow and AI', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/Q8jB7rljogs', note: 'A concise example of his short-form style.' },
+      { title: 'LottieFiles and Figma workflow', kind: 'YouTube tutorial', href: 'https://www.youtube.com/watch?v=9ylE4aabEU4', thumbnail: '/work/design.jpg', note: 'A product shown in a practical design workflow.' },
+      { title: 'Useful UX/UI tools', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=TUPmX7t-lME', thumbnail: '/work/punit-tools.jpg', note: 'An example of how he introduces tools to designers.' },
+      { title: 'Webflow and AI', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/Q8jB7rljogs', thumbnail: '/work/punit-short.jpg', note: 'A concise example of his short-form style.' },
     ],
     experience: 'Punit lists design and technology brands including ASUS, LottieFiles, Figma, Framer, Webflow, and UX Pilot AI on his public booking page. These links show selected work, not campaign performance claims.',
     experienceLinks: [
@@ -77,10 +83,15 @@ export const creators: Creator[] = [
     ],
     topics: ['Smartphone reviews', 'Phone features and updates', 'Android software', 'Consumer apps'],
     brandFit: 'Relevant to phones, accessories, Android software, useful consumer apps, and products that benefit from a hands-on demonstration in Hindi.',
+    contentAngles: [
+      { title: 'Explain a device in use', description: 'Consider a hands-on video that shows where a phone, accessory, or app fits into everyday life.' },
+      { title: 'Focus on a useful feature', description: 'Explore a concise demonstration of a feature or software update, explained in Hindi.' },
+      { title: 'Plan content usage', description: 'Discuss whether 30-day usage would support your campaign, with the permitted platforms and uses agreed in the scope.' },
+    ],
     examples: [
-      { title: 'Vivo software update', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=WDp2KNzhLuE', note: 'A walkthrough of a phone software update.' },
-      { title: 'Samsung phone review', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=xziK1evqVRo', note: 'Device-focused coverage and practical context.' },
-      { title: 'Mivi product Short', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/NAFp8oZ6r7U', note: 'A short-form example in the consumer tech category.' },
+      { title: 'Vivo software update', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=WDp2KNzhLuE', thumbnail: '/work/tech-vivo.jpg', note: 'A walkthrough of a phone software update.' },
+      { title: 'Samsung phone review', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=xziK1evqVRo', thumbnail: '/work/tech.jpg', note: 'Device-focused coverage and practical context.' },
+      { title: 'Mivi product Short', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/NAFp8oZ6r7U', thumbnail: '/work/tech-mivi.jpg', note: 'A short-form example in the consumer tech category.' },
     ],
     experience: 'A DomoAI video includes a product link and creator code. This is a visible example of product promotion; the commercial arrangement and results have not been verified.',
     experienceLinks: [{ label: 'View DomoAI video', href: 'https://www.youtube.com/watch?v=w_Y_z8KrHb4' }],
@@ -108,10 +119,15 @@ export const creators: Creator[] = [
     ],
     topics: ['Coding and software development', 'AI and machine learning', 'Developer tools', 'Career preparation'],
     brandFit: 'Relevant to developer tools, AI products, cloud and hosting, coding education, career tools, and technology that can be demonstrated in a lesson.',
+    contentAngles: [
+      { title: 'Build something with the product', description: 'Explore a project-led video that uses your AI product, developer tool, or hosting platform to solve a practical problem.' },
+      { title: 'Fit into an existing lesson', description: 'Consider a product integration where the tool supports a coding or AI workflow the audience already wants to learn.' },
+      { title: 'Give viewers a clear next step', description: 'Discuss a focused Short or Reel with a product demonstration and an agreed call to action.' },
+    ],
     examples: [
-      { title: 'MCP course in Hindi', kind: 'YouTube course', href: 'https://www.youtube.com/watch?v=9hyf4XF25-M', note: 'A deep-dive teaching format.' },
-      { title: 'Data analyst roadmap', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=C70y6FSDb8A', note: 'Career-focused educational content.' },
-      { title: 'Python interview tip', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/6X2rdUi-KSw', note: 'A concise short-form example.' },
+      { title: 'MCP course in Hindi', kind: 'YouTube course', href: 'https://www.youtube.com/watch?v=9hyf4XF25-M', thumbnail: '/work/sagar-mcp.jpg', note: 'A deep-dive teaching format.' },
+      { title: 'Data analyst roadmap', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=C70y6FSDb8A', thumbnail: '/work/sagar-roadmap.jpg', note: 'Career-focused educational content.' },
+      { title: 'Python interview tip', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/6X2rdUi-KSw', thumbnail: '/work/sagar-short.jpg', note: 'A concise short-form example.' },
     ],
     experience: 'Sagar’s media kit features work with NVIDIA, Replit, Hostinger, Wispr Flow, TestSprite, and Mirai. His collaborations put products inside practical builds and real use cases.',
     experienceLinks: [

@@ -51,7 +51,7 @@ export function CreatorRoll() {
     if (!track) return;
     const card = track.firstElementChild as HTMLElement | null;
     const distance = card ? card.offsetWidth + 16 : track.clientWidth * 0.8;
-    track.scrollBy({ left: direction * distance, behavior: 'smooth' });
+    track.scrollBy({ left: direction * distance, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -84,7 +84,7 @@ export function CreatorRoll() {
   return (
     <section id="creators" aria-labelledby="creators-title" className="scroll-mt-20 overflow-hidden border-t border-border bg-secondary/30">
       <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
-        <div className="mb-7 flex max-w-[900px] flex-wrap items-end justify-between gap-5">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-coral)]">Creator profiles</p>
             <h2 id="creators-title" className="mt-3 text-balance">Featured creators</h2>
@@ -115,14 +115,14 @@ export function CreatorRoll() {
             event.stopPropagation();
             suppressClickRef.current = false;
           }}
-          className="flex max-w-[900px] gap-4 overflow-x-auto overscroll-x-contain snap-x snap-proximity pb-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-proximity pb-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {creators.map((creator) => (
             <Link
               key={creator.slug}
               href={`/creators/${creator.slug}`}
               draggable={false}
-              className="group flex min-h-[290px] w-[min(75vw,22rem)] shrink-0 snap-start flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/60 focus-visible-ring md:w-[26rem]"
+              className="interactive-card group flex min-h-[290px] w-[min(75vw,22rem)] shrink-0 snap-start flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/60 focus-visible-ring md:w-[26rem]"
               aria-label={`View ${creator.name}'s creator profile`}
             >
               <div className="flex items-start justify-between gap-4">
@@ -149,7 +149,7 @@ export function CreatorRoll() {
             </Link>
           ))}
         </div>
-        <div className="mt-5 h-1 max-w-[900px] overflow-hidden rounded-full bg-border" aria-hidden="true">
+        <div className="mt-5 h-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
           <div className="h-full rounded-full bg-primary transition-[width] duration-150" style={{ width: `${progress}%` }} />
         </div>
       </div>

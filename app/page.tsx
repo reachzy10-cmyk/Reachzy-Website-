@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { Hero } from '@/components/sections/hero';
-import { Philosophy } from '@/components/sections/philosophy';
-import { WhatWeDo } from '@/components/sections/what-we-do';
 import { HomepageApproach } from '@/components/sections/homepage-approach';
-import { DualPath } from '@/components/sections/dual-path';
 import { CreatorRoll } from '@/components/sections/creator-roll';
+import { CampaignSpotlight } from '@/components/sections/campaign-spotlight';
+import { AgencyStatement } from '@/components/sections/agency-statement';
+import { CampaignPlanner } from '@/components/sections/for-brands/campaign-planner';
+import { DualPath } from '@/components/sections/dual-path';
 import { FinalCta } from '@/components/sections/final-cta';
 
 export const metadata: Metadata = {
@@ -22,11 +23,12 @@ export default function Page() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <Philosophy />
-        <WhatWeDo />
+        <CreatorRoll />
+        <CampaignSpotlight />
+        <CampaignPlanner />
         <HomepageApproach />
         <DualPath />
-        <CreatorRoll />
+        <AgencyStatement />
         <FinalCta />
       </main>
       <SiteFooter />
