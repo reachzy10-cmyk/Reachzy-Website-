@@ -7,6 +7,8 @@ export type Creator = {
   niche: string;
   primaryAudience: string;
   audienceNote: string;
+  audienceSource?: { label: string; href: string };
+  channelStats?: { label: string; value: string }[];
   socials: { label: string; audience?: string; href: string }[];
   topics: string[];
   brandFit: string;
@@ -14,15 +16,105 @@ export type Creator = {
   examples: { title: string; kind: string; href: string; note: string; thumbnail: string }[];
   campaignHighlights?: { brand: string; result: string; context: string; href: string }[];
   campaignSource?: string;
+  campaignNote?: string;
   brandPartners?: { name: string; logo: string; href: string }[];
   experience: string;
   experienceLinks: { label: string; href: string }[];
   rates: { platform: string; format: string; price: string; detail?: string }[];
   rateNote: string;
+  collaborationNote?: string;
 };
 
 /** Draft profiles. Review public rates, images, and IMPRIO's enquiry role with creators before launch. */
 export const creators: Creator[] = [
+  {
+    slug: 'mehul-mohan',
+    name: 'Mehul Mohan',
+    tagline: 'AI, software, and emerging technology explained through practical deep dives.',
+    summary: 'Mehul is a software engineer and founder of Codedamn and Fermion. He explains AI, web development, security, and system design through technical deep dives and practical tutorials. His videos give software brands room to show how a product works, from a focused integration to a dedicated walkthrough.',
+    image: '/creators/mehul-mohan.jpg',
+    niche: 'AI · Software · Technology',
+    primaryAudience: '474K YouTube subscribers',
+    audienceNote: 'YouTube snapshot · 2 December 2026; other counts listed on his website',
+    audienceSource: { label: 'Creator website and social links', href: 'https://mehulmohan.com/' },
+    channelStats: [{ label: 'YouTube videos', value: '754' }, { label: 'Content focus', value: 'AI & software' }],
+    socials: [
+      { label: 'YouTube', audience: '474K subscribers', href: 'https://www.youtube.com/@mehulmpt' },
+      { label: 'X', audience: '33K followers', href: 'https://x.com/mehulmpt' },
+      { label: 'Instagram', audience: '33.7K followers', href: 'https://www.instagram.com/mehulmpt/' },
+      { label: 'LinkedIn', audience: '19K followers', href: 'https://www.linkedin.com/in/mehulmpt/' },
+    ],
+    topics: ['AI and developer tools', 'Web development', 'Security and system design', 'Technical tutorials'],
+    brandFit: 'A potential fit for AI platforms, developer software, and other technology products that benefit from a clear demonstration or technical explanation.',
+    contentAngles: [
+      { title: 'Integrate a useful tool', description: 'Place a 60–180-second explanation inside a relevant upcoming YouTube video, with a description link and pinned comment.' },
+      { title: 'Show the full workflow', description: 'Explore a dedicated technical deep dive or tutorial when the product needs more time on screen. This format is subject to brief review.' },
+      { title: 'Extend the conversation', description: 'Discuss X posts, YouTube short-form content, or Instagram as part of a custom cross-platform scope.' },
+    ],
+    examples: [
+      { title: 'NEW AI by ChatGPT’s Co-Founder Runs 200x Faster', kind: 'TrustedRouter · Integration', href: 'https://www.youtube.com/watch?v=F2U8KKQD68U&t=254s', thumbnail: '/work/mehul-trustedrouter.jpg', note: 'See how a TrustedRouter brand segment fits inside a technology video. The example starts at 4:14; his team reports 113K+ video views.' },
+      { title: 'China Just Built a Full AI School (Open Source)', kind: 'OpenMAIC · Dedicated example', href: 'https://www.youtube.com/watch?v=yakVKHHIAho&t=11s', thumbnail: '/work/mehul-openmaic.jpg', note: 'A longer introduction to the OpenMAIC platform, supplied by his team as a dedicated campaign example with 130K+ video views.' },
+    ],
+    experience: 'Mehul’s team supplied the TrustedRouter integration and OpenMAIC video as recent examples of brand and product content. The linked videos show his presentation style; the reported view counts came from the team message and are not IMPRIO campaign results.',
+    experienceLinks: [
+      { label: 'TrustedRouter example', href: 'https://www.youtube.com/watch?v=F2U8KKQD68U&t=254s' },
+      { label: 'OpenMAIC example', href: 'https://www.youtube.com/watch?v=yakVKHHIAho&t=11s' },
+    ],
+    campaignHighlights: [
+      { brand: 'TrustedRouter', result: '113K+ video views', context: 'Team-reported views for the video containing the integration. Watch the segment from 4:14.', href: 'https://www.youtube.com/watch?v=F2U8KKQD68U&t=254s' },
+      { brand: 'OpenMAIC', result: '130K+ video views', context: 'Team-reported views for the dedicated campaign example.', href: 'https://www.youtube.com/watch?v=yakVKHHIAho&t=11s' },
+    ],
+    campaignNote: 'Video views reported by Mehul’s team in the supplied campaign examples. These are previous creator collaborations, not campaigns managed by IMPRIO. Individual results vary.',
+    rates: [
+      { platform: 'YouTube', format: 'One video integration', price: '$1,500', detail: '60–180-second mid-roll segment; custom description, tracking URL, and pinned comment.' },
+      { platform: 'YouTube', format: 'Four integrations', price: '$4,000 total', detail: 'Four 60–180-second integrations at $1,000 each. The offer includes a custom description, tracking URL, and pinned comment; confirm placement for each video in the package scope.' },
+      { platform: 'YouTube', format: 'Dedicated video', price: '$5,000', detail: '12–15-minute technical deep dive or tutorial, subject to review and acceptance of the brief.' },
+      { platform: 'X / Shorts / Instagram', format: 'Cross-platform package', price: 'On request', detail: 'X posts and short-form YouTube or Instagram campaigns can be scoped together.' },
+    ],
+    rateNote: 'USD prices and formats supplied by Mehul’s team. Final availability, deliverables, usage rights, timing, and commercial terms depend on the brief. The four-video package inclusions should be confirmed.',
+  },
+  {
+    slug: 'prithwiraj-ghosh',
+    name: 'Prithwiraj Ghosh',
+    tagline: 'Technology and gadgets, through the lens of getting things done.',
+    summary: 'Known on YouTube as Prithwiraj | PR75K, Prithwiraj covers productivity, technology, and everyday workflows. From iPad setups and tablet comparisons to software tutorials, he shows how devices and apps fit into work, study, and content creation.',
+    image: '/creators/prithwiraj-ghosh.jpg',
+    niche: 'Gadgets · iPad · Productivity',
+    primaryAudience: '193K YouTube subscribers',
+    audienceNote: 'Public YouTube and Instagram snapshot · 2 December 2026',
+    audienceSource: { label: 'Visit Prithwiraj | PR75K', href: 'https://www.youtube.com/@PR75K' },
+    channelStats: [{ label: 'YouTube videos', value: '687' }, { label: 'Channel', value: 'PR75K' }],
+    socials: [
+      { label: 'YouTube', audience: '193K subscribers', href: 'https://www.youtube.com/@PR75K' },
+      { label: 'Instagram', audience: '3,840 followers', href: 'https://www.instagram.com/pr75k/' },
+      { label: 'X', href: 'https://x.com/pr75k_' },
+      { label: 'Threads', href: 'https://www.threads.net/@pr75k' },
+    ],
+    topics: ['iPads and tablet comparisons', 'Productivity apps', 'Desk setups and accessories', 'Software tutorials'],
+    brandFit: 'Relevant to gadgets, tablets, accessories, productivity apps, and software that can be demonstrated in a real workflow. His content gives a product a practical setting: a study session, a desk setup, or a walkthrough of everyday work.',
+    contentAngles: [
+      { title: 'Show the product in use', description: 'Discuss a dedicated video that gives a gadget or software product room for a practical demonstration, with the scope agreed around your brief.' },
+      { title: 'Join a regular video', description: 'Explore an integration in content about productivity or technology, with the segment length and placement agreed before booking.' },
+      { title: 'Focus on one useful idea', description: 'Use a YouTube Short to introduce a product or feature in his concise presentation style. Concept, length, and call to action are agreed for the campaign.' },
+    ],
+    examples: [
+      { title: 'My Minimalist iPad Setup for Deep Work', kind: 'YouTube · Workflow', href: 'https://www.youtube.com/watch?v=aRRI3jbUzS0', thumbnail: '/work/prithwiraj-ipad.jpg', note: 'An iPad-led desk setup showing apps, accessories, and everyday work together.' },
+      { title: '11 Best Productivity Chrome Extensions (You’re Missing These)', kind: 'Recall · Paid promotion', href: 'https://www.youtube.com/watch?v=6XsSUNzR8Ng&t=10s', thumbnail: '/work/prithwiraj-recall.jpg', note: 'The video discloses paid promotion and features Recall with a product link and creator discount code. See the product segment from 0:10.' },
+      { title: 'GoHighLevel Tutorial for Beginners 2026 (Step-by-Step Guide)', kind: 'GoHighLevel · Paid promotion', href: 'https://www.youtube.com/watch?v=vZ1nXGRmrlg', thumbnail: '/work/prithwiraj-highlevel.jpg', note: 'A full software walkthrough covering CRM, automation, and account setup. The video discloses paid promotion and links a creator-specific trial.' },
+      { title: 'Notability is FINALLY on Android!', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/bUJTozVdWXY', thumbnail: '/work/prithwiraj-short.jpg', note: 'A concise app update showing his short-form presentation. Included as a style example, not a sponsorship claim.' },
+    ],
+    experience: 'His Recall and GoHighLevel videos disclose paid promotion and include product links tied to his channel. They show how he introduces productivity software alongside practical demonstrations. These are previous creator examples; IMPRIO does not claim to have managed them.',
+    experienceLinks: [
+      { label: 'Recall promotion', href: 'https://www.youtube.com/watch?v=6XsSUNzR8Ng&t=10s' },
+      { label: 'GoHighLevel walkthrough', href: 'https://www.youtube.com/watch?v=vZ1nXGRmrlg' },
+    ],
+    rates: [
+      { platform: 'YouTube', format: 'Dedicated video', price: '₹2,00,000', detail: 'A dedicated sponsorship video. Length, creative approach, and final deliverables are agreed against the brief.' },
+      { platform: 'YouTube', format: 'Brand integration', price: '₹1,20,000', detail: 'A brand integration in a regular video. Segment duration, placement, and supporting links are agreed for the campaign.' },
+      { platform: 'YouTube', format: 'Short', price: '₹90,000', detail: 'A YouTube Short with the concept, length, and call to action agreed around the product.' },
+    ],
+    rateNote: 'INR rates supplied by Prithwiraj Ghosh. Share a brief to discuss fit and availability. Usage rights, revisions, timing, taxes, and final commercial terms are confirmed in the campaign scope.',
+  },
   {
     slug: 'punit-chawla',
     name: 'Punit Chawla',
@@ -49,22 +141,25 @@ export const creators: Creator[] = [
       { title: 'Useful UX/UI tools', kind: 'YouTube video', href: 'https://www.youtube.com/watch?v=TUPmX7t-lME', thumbnail: '/work/punit-tools.jpg', note: 'An example of how he introduces tools to designers.' },
       { title: 'Webflow and AI', kind: 'YouTube Short', href: 'https://www.youtube.com/shorts/Q8jB7rljogs', thumbnail: '/work/punit-short.jpg', note: 'A concise example of his short-form style.' },
     ],
-    experience: 'Punit lists design and technology brands including ASUS, LottieFiles, Figma, Framer, Webflow, and UX Pilot AI on his public booking page. These links show selected work, not campaign performance claims.',
+    experience: 'Punit’s public booking page lists previous partnerships with Framer, ASUS, Logitech, Webflow, LottieFiles, Relume, Figma, Banani, Master’s Union, Skillshare, and UX Pilot AI. The links below show selected work; the wider partner list is creator-reported.',
     experienceLinks: [
       { label: 'ASUS example', href: 'https://www.youtube.com/watch?v=uRIE6QRo7LI' },
       { label: 'LottieFiles example', href: 'https://www.youtube.com/watch?v=9ylE4aabEU4' },
       { label: 'UX Pilot AI example', href: 'https://www.linkedin.com/posts/punitweb_figma-uxpilot-design-ugcPost-7466350456806502400-RxlF/' },
     ],
     rates: [
-      { platform: 'YouTube', format: 'Video integration', price: '$1,000', detail: '60–90 seconds inside a video' },
-      { platform: 'YouTube', format: 'Short', price: '$600' },
+      { platform: 'YouTube', format: 'Video integration', price: '$1,000', detail: '60–90 seconds inside a video, with a description link and onscreen placement.' },
+      { platform: 'YouTube', format: 'Short', price: '$600', detail: 'A YouTube Short featuring the product or service.' },
       { platform: 'Instagram', format: 'Dedicated Reel', price: '$700' },
-      { platform: 'Instagram', format: 'Story', price: '$250' },
-      { platform: 'Instagram', format: 'Feed post', price: '$500' },
+      { platform: 'Instagram', format: 'Story', price: '$250', detail: 'A sponsored Story visible for 24 hours.' },
+      { platform: 'Instagram', format: 'Feed post', price: '$500', detail: 'A permanent sponsored feed post.' },
       { platform: 'LinkedIn', format: 'Sponsored post', price: '$800' },
-      { platform: 'Article', format: 'Dedicated article', price: '$600' },
+      { platform: 'Article', format: 'Dedicated article', price: '$600', detail: 'A permanent article; confirm the publication destination in the scope.' },
+      { platform: 'YouTube + Instagram', format: 'Short Content Bundle', price: '$1,000 total', detail: 'One sponsored Instagram Reel and one YouTube Short. The offer describes 60–120-second short videos and Instagram link DM automation.' },
+      { platform: 'YouTube', format: 'YouTube Promotion Bundle', price: '$2,000 total', detail: 'One 60–90-second integration in a long video and one YouTube Short.' },
+      { platform: 'LinkedIn', format: 'LinkedIn Promotion Bundle', price: '$1,200 total', detail: 'Two sponsored LinkedIn posts.' },
     ],
-    rateNote: 'Displayed on Punit’s public Passionfroot page on 26 November 2026. Packages and custom scopes are also available there. Confirm current availability and final terms before booking.',
+    rateNote: 'USD offers recorded from Punit’s public Passionfroot page on 26 November 2026. Confirm current availability, package inclusions, and final terms before booking.',
   },
   {
     slug: 'techvishal-vsb',
@@ -155,6 +250,7 @@ export const creators: Creator[] = [
       { platform: 'Instagram', format: 'Carousel / static post', price: '₹70,000' },
     ],
     rateNote: 'Rates supplied in a creator message. Final deliverables, usage, timing, and other commercial terms should be confirmed against the brief.',
+    collaborationNote: 'Sagar’s media kit describes a process of understanding the goals, proposing a concept, agreeing scope and payment, producing content for review with minor revisions, and publishing on schedule. Review allowances and continued video availability are confirmed for the booking. The prices above use the INR rate card supplied directly; his public media kit lists separate USD offers.',
   },
 ];
 

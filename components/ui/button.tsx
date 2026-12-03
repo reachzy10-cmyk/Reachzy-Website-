@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, ButtonHTMLAttributes } from 'react';
+import { cloneElement, forwardRef, isValidElement, type ButtonHTMLAttributes, type HTMLAttributes, type Ref } from 'react';
 import { clsx } from 'clsx';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -29,12 +29,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const buttonStyles = clsx(baseStyles, variants[variant], sizes[size], className);
 
-    if (asChild) {
-      return (
-        <span ref={ref} className={buttonStyles} {...props}>
-          {children}
-        </span>
-      );
+    if (asChild && isValidElement<HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }>(children)) {
+      return cloneElement(children, {
+        ...props,
+        ...(ref ? { ref } : {}),
+        className: clsx(buttonStyles, children.props.className),
+      });
     }
 
     return (

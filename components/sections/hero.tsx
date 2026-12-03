@@ -16,8 +16,8 @@ export function Hero() {
             <Link href="#creators" className="action-link rounded-lg bg-primary px-6 py-3.5 font-medium text-primary-foreground">Explore creators <ArrowRight className="size-4" /></Link>
             <Link href="#enquiry" className="action-link rounded-lg border border-border px-6 py-3.5 font-medium hover:bg-secondary">Discuss a campaign <ArrowUpRight className="size-4" /></Link>
           </div>
-          <div className="mt-10 flex items-center gap-4 border-t border-border pt-6">
-            <div className="flex -space-x-3">
+          <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-6">
+            <div className="flex shrink-0 -space-x-3">
               {creators.map((creator) => <Link key={creator.slug} href={`/creators/${creator.slug}`} className="rounded-full focus-visible-ring" aria-label={`Explore ${creator.name}`}><Image src={creator.image} alt="" width={48} height={48} className="size-11 rounded-full border-[3px] border-background object-cover" /></Link>)}
             </div>
             <p className="max-w-56 text-sm text-muted-foreground">Meet the people behind the content.</p>

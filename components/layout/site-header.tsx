@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,12 +17,25 @@ const navLinks = [
 
 export function SiteHeader({ enquiryHref = '/#enquiry' }: { enquiryHref?: string }) {
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href;
 
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md" onKeyDown={(event) => {
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur-md" onKeyDown={(event) => {
       if (event.key === 'Escape' && open) {
         setOpen(false);
         toggleRef.current?.focus();

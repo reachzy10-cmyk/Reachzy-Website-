@@ -73,7 +73,8 @@ export default async function CreatorPage({ params }: Props) {
                     </a>
                   ))}
                 </div>
-                <p className="mt-5 text-xs text-muted-foreground">{creator.audienceNote}. Audience figures change over time.</p>
+                <p className="mt-5 text-xs text-muted-foreground">{creator.audienceNote}.{creator.socials.some((social) => social.audience) && ' Audience figures change over time.'}</p>
+                {creator.audienceSource && <a href={creator.audienceSource.href} target="_blank" rel="noopener noreferrer" className="action-link mt-1 text-xs text-muted-foreground underline underline-offset-4">{creator.audienceSource.label}<ArrowUpRight className="size-3" /></a>}
               </div>
               <div className="mx-auto w-full max-w-md">
                 <div className="overflow-hidden rounded-3xl border border-border bg-card p-3 shadow-xl shadow-black/10">
@@ -91,7 +92,7 @@ export default async function CreatorPage({ params }: Props) {
           </div>
         </section>
 
-        <nav aria-label="Creator profile sections" className="sticky top-[57px] z-40 border-b border-border bg-background/95 backdrop-blur-md md:top-[61px]">
+        <nav aria-label="Creator profile sections" className="sticky top-[var(--site-header-height,5rem)] z-40 border-b border-border bg-background/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center gap-5 overflow-x-auto px-6 py-2 md:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {sections.map((section) => <a key={section.href} href={section.href} className="action-link shrink-0 whitespace-nowrap text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm">{section.label}</a>)}
             <a href="#enquiry" className="action-link ml-auto shrink-0 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground">Enquire <ArrowUpRight className="size-3" /></a>
@@ -120,6 +121,7 @@ export default async function CreatorPage({ params }: Props) {
           <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Across the channels</p>
             <h2 id="creator-channels" className="mt-3">Explore the audience and the work.</h2>
+            {creator.channelStats && <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">{creator.channelStats.map((stat) => <div key={stat.label}><dt className="text-xs text-muted-foreground">{stat.label}</dt><dd className="mt-1 text-lg font-semibold">{stat.value}</dd></div>)}</dl>}
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {creator.socials.map((social) => (
                 <a key={social.href} href={social.href} target="_blank" rel="noopener noreferrer" className="interactive-card group flex min-h-40 flex-col justify-between rounded-xl border border-border bg-card p-5 hover:border-primary/60">
@@ -131,7 +133,7 @@ export default async function CreatorPage({ params }: Props) {
                 </a>
               ))}
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Public audience snapshot: 26 November 2026. Platform followers are not unique people.</p>
+            <p className="mt-4 text-xs text-muted-foreground">{creator.audienceNote}.{creator.socials.some((social) => social.audience) && ' Platform followers are not unique people.'}</p>
           </div>
         </section>
 
@@ -139,7 +141,7 @@ export default async function CreatorPage({ params }: Props) {
           <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">See the work</p>
             <h2 id="creator-work" className="mt-3">Content speaks for itself.</h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className={`mt-8 grid gap-5 ${creator.examples.length % 2 === 0 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
               {creator.examples.map((example) => (
                 <a key={example.href} href={example.href} target="_blank" rel="noopener noreferrer" className="interactive-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
                   <div className="relative aspect-video overflow-hidden bg-secondary">
@@ -194,7 +196,7 @@ export default async function CreatorPage({ params }: Props) {
             <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Campaign highlights</p>
               <h2 id="creator-campaigns" className="mt-3">Practical content. Reported results.</h2>
-              <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <div className={`mt-8 grid gap-4 ${creator.campaignHighlights.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
                 {creator.campaignHighlights.map((campaign) => (
                   <a key={campaign.brand} href={campaign.href} target="_blank" rel="noopener noreferrer" className="interactive-card group flex h-full flex-col rounded-xl border border-border bg-card p-6 hover:border-primary/60">
                     <div className="flex items-center justify-between gap-3">
@@ -215,9 +217,7 @@ export default async function CreatorPage({ params }: Props) {
                 ))}
               </div>
               <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                Results reported by Sagar in his{' '}
-                <a href={creator.campaignSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">media kit</a>.
-                {' '}Individual campaign results vary.
+                {creator.campaignNote ?? <>Results reported by {creator.name}{creator.campaignSource && <> in their{' '}<a href={creator.campaignSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">media kit</a></>}. Individual campaign results vary.</>}
               </p>
             </div>
           </section>
@@ -252,8 +252,8 @@ export default async function CreatorPage({ params }: Props) {
             </div>
             <div className="mt-8 grid gap-3 md:grid-cols-2">
               {creator.rates.map((rate) => (
-                <div key={`${rate.platform}-${rate.format}`} className="flex items-start justify-between gap-6 rounded-xl border border-border bg-card p-5 md:p-6">
-                  <div>
+                <div key={`${rate.platform}-${rate.format}`} className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row md:p-6">
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-coral)]">{rate.platform}</p>
                     <h3 className="mt-2 font-sans text-lg font-semibold">{rate.format}</h3>
                     {rate.detail && <p className="mt-2 text-sm text-muted-foreground">{rate.detail}</p>}
@@ -263,6 +263,7 @@ export default async function CreatorPage({ params }: Props) {
               ))}
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted-foreground">{creator.rateNote}</p>
+            {creator.collaborationNote && <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{creator.collaborationNote}</p>}
           </div>
         </section>
 

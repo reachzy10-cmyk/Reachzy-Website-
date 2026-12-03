@@ -25,23 +25,11 @@ export function CreatorRoll() {
       setProgress(maxScroll ? (track.scrollLeft / maxScroll) * 100 : 100);
     };
 
-    const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey) return;
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      const canMove = delta > 0 ? track.scrollLeft < maxScroll - 2 : track.scrollLeft > 2;
-      if (!canMove) return;
-      event.preventDefault();
-      track.scrollLeft += delta;
-    };
-
     update();
     track.addEventListener('scroll', update, { passive: true });
-    track.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('resize', update);
     return () => {
       track.removeEventListener('scroll', update);
-      track.removeEventListener('wheel', onWheel);
       window.removeEventListener('resize', update);
     };
   }, []);
@@ -86,7 +74,7 @@ export function CreatorRoll() {
       <div className="mx-auto w-full max-w-7xl px-6 py-14 md:px-8 md:py-20">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-coral)]">Creator profiles</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-coral)]">{creators.length} creator profiles · Technology, design & productivity</p>
             <h2 id="creators-title" className="mt-3 text-balance">Featured creators</h2>
             <p className="mt-3 text-sm text-muted-foreground">Swipe, scroll or use the arrows to explore their work.</p>
           </div>
@@ -139,13 +127,14 @@ export function CreatorRoll() {
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-coral)]">{creator.niche}</p>
               <h3 className="mt-2 text-2xl">{creator.name}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{creator.tagline}</p>
-              <div className="mt-5 flex items-end justify-between gap-4 border-t border-border pt-4">
-                <div>
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-4">
+                <div className="min-w-0">
                   <p className="font-semibold text-foreground">{creator.primaryAudience}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">Snapshot · 26 Nov 2026</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{creator.audienceNote}</p>
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-primary">View profile ↗</span>
               </div>
+              <p className="mt-3 text-xs text-muted-foreground">Formats, pricing & selected work inside</p>
             </Link>
           ))}
         </div>
