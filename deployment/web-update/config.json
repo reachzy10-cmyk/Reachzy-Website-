@@ -1,0 +1,17 @@
+{
+  "project_dir": "/data/data/com.termux/files/home/website_finalisation",
+  "remote": "origin",
+  "branch": "main",
+  "expected_url": "https://github.com/reachzy10-cmyk/Reachzy-Website-.git",
+  "scopes": {
+    "ima": ["app", "components", "lib", "public", "package.json", "package-lock.json", "next.config.mjs", "open-next.config.ts", "wrangler.jsonc", "postcss.config.mjs", "tsconfig.json"],
+    "corporate": ["corporate"],
+    "fathom": ["fathom"],
+    "shared": ["deployment"],
+    "website": [
+      "app", "components", "lib", "public", "package.json", "package-lock.json",
+      "next.config.mjs", "open-next.config.ts", "wrangler.jsonc", "postcss.config.mjs",
+      "tsconfig.json", "next-env.d.ts", "corporate", "fathom", "scripts/preview-all-sites.sh"
+    ]
+  }
+}

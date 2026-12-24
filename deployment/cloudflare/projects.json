@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "url": "https://github.com/reachzy10-cmyk/Reachzy-Website-.git",
+    "production_branch": "main"
+  },
+  "cloudflare": {
+    "zone_name": "imprio.org",
+    "zone_id": "01924289b7fab18759d1a9a73325cced",
+    "account_id": "0244c2c60c0f4b80477f9e57045c7838"
+  },
+  "sites": {
+    "ima": {
+      "hostname": "ima.imprio.org",
+      "platform": "Cloudflare Workers Builds / OpenNext",
+      "project_name": "reachzy-website",
+      "root_directory": ".",
+      "build_command": "npm run build:cloudflare",
+      "output_directory": ".open-next",
+      "watch_include": [
+        "app/*",
+        "components/*",
+        "lib/*",
+        "public/*",
+        "package.json",
+        "package-lock.json",
+        "next.config.mjs",
+        "open-next.config.ts",
+        "wrangler.jsonc",
+        "postcss.config.mjs",
+        "tsconfig.json"
+      ],
+      "watch_exclude": [],
+      "current_hostname": "imprio.org",
+      "source_is_preserved_at_repository_root": true
+    },
+    "corporate": {
+      "hostname": "imprio.org",
+      "domains": [
+        "imprio.org",
+        "www.imprio.org"
+      ],
+      "platform": "Cloudflare Pages (direct upload)",
+      "project_name": "imprio-corporate",
+      "root_directory": "corporate",
+      "build_command": null,
+      "output_directory": ".",
+      "watch_include": [
+        "corporate/*"
+      ],
+      "watch_exclude": [],
+      "production_branch": "main",
+      "project_status": "production deployment succeeded; www.imprio.org active; apex remains on IMA until IMA works on ima.imprio.org",
+      "pages_dev": "imprio-corporate.pages.dev",
+      "project_id": "9cee0ae3-c358-400e-b748-dca7aa624447",
+      "deployment_id": "31b99275-e646-414e-b618-c5f973737dff"
+    },
+    "fathom": {
+      "hostname": "fathom.imprio.org",
+      "platform": "Cloudflare Pages (direct upload)",
+      "project_name": "fathom-studio",
+      "root_directory": "fathom",
+      "build_command": null,
+      "output_directory": ".",
+      "watch_include": [
+        "fathom/*"
+      ],
+      "watch_exclude": [],
+      "production_branch": "main",
+      "project_status": "production deployment succeeded; fathom.imprio.org custom domain active",
+      "pages_dev": "fathom-studio-9d3.pages.dev",
+      "project_id": "8fe42ca6-cfeb-4537-9201-2ac44ce76004",
+      "deployment_id": "7fa574db-c1ec-40d4-9626-2113a1fe09b7"
+    }
+  },
+  "deployment_guardrails": {
+    "git_integration_only": false,
+    "direct_upload": true,
+    "apex_cutover_requires_owner_approval": true,
+    "production_branch_push_requires_owner_approval": true,
+    "mail_dns_changes_allowed": false,
+    "unrelated_dns_changes_allowed": false,
+    "apex_cutover_requires_ima_health": true
+  }
+}
