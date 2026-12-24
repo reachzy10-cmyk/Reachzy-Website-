@@ -20,7 +20,7 @@ const newsreader = Newsreader({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://imprio.org'),
+  metadataBase: new URL('https://ima.imprio.org'),
   title: 'IMPRIO — Influencer Marketing Agency for Technology Brands',
   description:
     'IMPRIO is an India-based influencer marketing agency connecting technology, AI, SaaS, and software brands with relevant creators. We handle creator research, brand-creator matching, outreach, negotiations, briefing, deliverables, timelines, campaign coordination, usage rights and reporting.',

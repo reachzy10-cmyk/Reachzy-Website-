@@ -1,0 +1,6 @@
+# Local verification output and archival files are kept in the workspace,
+# but are not part of the public static-site payload.
+/server.log
+/scripts/__pycache__/
+*.py[cod]
+/index.html.v2-backup

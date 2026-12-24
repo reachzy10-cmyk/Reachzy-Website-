@@ -19,6 +19,7 @@ export function SiteFooter() {
           <div className="md:col-span-6">
             <Link href="/" className="inline-block rounded-md focus-visible-ring" aria-label="IMPRIO — Home"><Image src="/impro-logo.png" alt="IMPRIO" width={2172} height={724} className="h-7 w-auto md:h-8 max-w-[180px]" /></Link>
             <p className="mt-4 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">An India-based influencer marketing agency focused on technology, AI, SaaS, software, and productivity. We connect brands with relevant creators and manage the commercial and operational side of their collaborations.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Part of <a href="https://imprio.org" className="underline underline-offset-4 transition-colors hover:text-foreground">Imprio</a>, an umbrella brand for independent businesses across the creator economy.</p>
           </div>
           <nav className="md:col-span-6 md:justify-self-end" aria-label="Footer navigation"><ul className="flex flex-wrap gap-x-7 gap-y-3">{footerLinks.map((link) => <li key={link.label}><Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{link.label}</Link></li>)}</ul></nav>
         </div>

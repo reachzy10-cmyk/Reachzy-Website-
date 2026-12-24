@@ -1,0 +1,6 @@
+/for-brands https://ima.imprio.org/for-brands 301
+/for-brands/* https://ima.imprio.org/for-brands/:splat 301
+/for-creators https://ima.imprio.org/for-creators 301
+/for-creators/* https://ima.imprio.org/for-creators/:splat 301
+/creators https://ima.imprio.org/creators 301
+/creators/* https://ima.imprio.org/creators/:splat 301
