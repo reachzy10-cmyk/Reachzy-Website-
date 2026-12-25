@@ -2,6 +2,8 @@
 
 Updated 2026-12-22. The repository root is the IMA Next.js/OpenNext Worker application. Corporate static assets live in corporate/ and Fathom static assets in fathom/. The Cloudflare projects below were created as direct-upload Pages projects; they are not Git-connected. Web Update's Git push does not deploy them.
 
+Fathom direct uploads are automated by `.github/workflows/deploy-fathom.yml`. It uploads `fathom/` to the existing `fathom-studio` Pages project whenever that directory changes on `main`. GitHub Actions requires a repository Actions secret named `CLOUDFLARE_API_TOKEN` with Cloudflare Pages edit permission for this account. Once configured, `web-update` continues to sync GitHub only; the GitHub workflow performs the Cloudflare upload.
+
 | Site | Project | Project ID | Deployment | Status / hostname |
 | --- | --- | --- | --- | --- |
 | Corporate | imprio-corporate | 9cee0ae3-c358-400e-b748-dca7aa624447 | 31b99275-e646-414e-b618-c5f973737dff | www.imprio.org active; pages.dev works |
